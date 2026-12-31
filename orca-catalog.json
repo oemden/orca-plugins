@@ -12,7 +12,24 @@
         "path": "tftpl-syntax"
       },
       "releases": [
-        "<paste output from: orca plugin release-entry plugins/tftpl-syntax>"
+        {
+          "version": "0.1.1",
+          "commit": "210be96ca9f1cbd8ab7cafc2e73a52857fee1a1d",
+          "contentHash": "a46b5c62289cc59500b0d914fad6422c3cd2a5e44d7960104cad7d5cd52cf867",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Terraform Template (TFTPL) Syntax Highlighter",
+          "contributes": [
+            {
+              "kind": "syntaxes",
+              "name": "Terraform Template",
+              "detail": ".tftpl"
+            }
+          ],
+          "fileTypes": [
+            "tftpl"
+          ]
+        }
       ]
     }
   ]
