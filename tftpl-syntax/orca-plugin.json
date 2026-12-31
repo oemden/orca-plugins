@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 2,
+  "id": "tftpl-syntax",
+  "name": "Terraform Template (TFTPL) Syntax Highlighter",
+  "version": "0.1.1",
+  "description": "Syntax highlighting for Terraform template files (.tftpl) including ${...} interpolations and %{...} directives.",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "data",
+  "contributes": {
+    "syntaxes": [
+      {
+        "id": "tftpl-syntax",
+        "title": "Terraform Template",
+        "scopeName": "source.tftpl",
+        "path": "syntaxes/tftpl.tmLanguage.json",
+        "configuration": "syntaxes/language-configuration.json",
+        "extensions": [
+          ".tftpl"
+        ]
+      }
+    ]
+  }
+}

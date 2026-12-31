@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 2,
+  "id": "orca-syntax-ref",
+  "name": "Orca Syntax Ref",
+  "version": "0.1.0",
+  "description": "Syntax highlighting for .orcasyntaxre files.",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "data",
+  "contributes": {
+    "syntaxes": [
+      {
+        "id": "orca-syntax-ref",
+        "title": "Orca Syntax Ref",
+        "scopeName": "source.orcasyntaxref",
+        "path": "syntaxes/grammar.tmLanguage.json",
+        "configuration": "syntaxes/language-configuration.json",
+        "extensions": [
+          ".orcasyntaxre"
+        ]
+      }
+    ]
+  }
+}
