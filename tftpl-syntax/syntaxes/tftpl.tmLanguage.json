@@ -2,6 +2,7 @@
   "name": "Terraform Template",
   "scopeName": "source.tftpl",
   "patterns": [
+    { "include": "#runcmd-inline" },
     { "include": "#escaped-markers" },
     { "include": "#template-directive" },
     { "include": "#template-interpolation" },
@@ -18,6 +19,28 @@
     { "include": "#constants" }
   ],
   "repository": {
+    "runcmd-inline": {
+      "match": "^(\\s*)(-)(?!\\s*[|>])\\s+([a-zA-Z0-9_./-]+)(.*)$",
+      "captures": {
+        "2": { "name": "keyword.operator" },
+        "3": { "name": "keyword.control" },
+        "4": {
+          "patterns": [
+            { "include": "#template-interpolation" },
+            { "include": "#template-directive" },
+            { "include": "#strings" },
+            {
+              "name": "keyword.operator",
+              "match": "(>>|<<|&&|\\|\\||[|><;&=])"
+            },
+            {
+              "name": "variable.parameter",
+              "match": "\\s--?[a-zA-Z0-9_-]+"
+            }
+          ]
+        }
+      }
+    },
     "escaped-markers": {
       "name": "constant.character.escape",
       "match": "(\\$\\$|%%)\\{"
@@ -110,8 +133,8 @@
       "match": "\\b(if|then|else|elif|fi|for|while|until|do|done|case|esac|in|function|return|exit)\\b"
     },
     "shell-builtins": {
-      "name": "support.function",
-      "match": "\\b(echo|printf|chmod|chown|chgrp|ls|cd|pwd|mkdir|rmdir|rm|cp|mv|ln|touch|cat|head|tail|grep|egrep|sed|awk|cut|tr|sort|uniq|wc|tee|xargs|find|tar|gzip|unzip|curl|wget|apt|apt-get|yum|dnf|apk|snap|pip|systemctl|service|journalctl|ufw|iptables|ssh|sshd|useradd|usermod|groupadd|passwd|export|source|eval|exec|sleep|test)\\b"
+      "name": "keyword.control",
+      "match": "\\b(echo|printf|chmod|chown|chgrp|ls|cd|pwd|mkdir|rmdir|rm|cp|mv|ln|touch|cat|head|tail|grep|egrep|sed|awk|cut|tr|sort|uniq|wc|tee|xargs|find|tar|gzip|unzip|curl|wget|apt|apt-get|yum|dnf|apk|snap|pip|systemctl|service|journalctl|ufw|iptables|ssh|sshd|useradd|usermod|groupadd|passwd|export|source|eval|exec|sleep|test|netplan)\\b"
     },
     "shell-operators": {
       "name": "keyword.operator",
