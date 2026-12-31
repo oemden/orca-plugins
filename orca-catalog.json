@@ -1,0 +1,19 @@
+{
+  "catalogVersion": 2,
+  "name": "Oemden Orca Plugins",
+  "owner": "oemden",
+  "plugins": [
+    {
+      "id": "oemden.tftpl-syntax",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/oemden/orca-plugins.git",
+        "ref": "main",
+        "path": "tftpl-syntax"
+      },
+      "releases": [
+        "<paste output from: orca plugin release-entry plugins/tftpl-syntax>"
+      ]
+    }
+  ]
+}
